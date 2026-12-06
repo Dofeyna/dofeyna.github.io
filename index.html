@@ -1,15 +1,365 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dofeyna</title>
-<style>body{font-family:system-ui,sans-serif;max-width:40rem;margin:3rem auto;padding:0 1rem;line-height:1.6}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tufan Türkaslan — Head of Technology and Engineering at BosphorusISS</title>
+  <meta name="description" content="Tufan Türkaslan — Head of Technology and Engineering at BosphorusISS. Leading 20+ engineers across Embedded, Backend, and Mobile while building hands-on AI developer tools and hardware.">
+  <meta property="og:title" content="Tufan Türkaslan — Head of Technology and Engineering">
+  <meta property="og:description" content="Leading 20+ engineers across Embedded, Backend, and Mobile at BosphorusISS. Hands-on builder of AI developer tooling and embedded hardware.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dofeyna.github.io/">
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --surface: #121821;
+      --surface-hover: #17202c;
+      --border: #222d3b;
+      --text: #e6edf3;
+      --muted: #8b98a9;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --green: #34d399;
+      --radius: 12px;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --surface-hover: #f1f5f9;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #0284c7;
+        --accent-soft: rgba(2, 132, 199, 0.08);
+        --green: #059669;
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 54rem;
+      margin: 0 auto;
+      padding: 4rem 1.5rem 3rem;
+    }
+
+    header {
+      margin-bottom: 3rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      display: inline-block;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      font-size: 1.15rem;
+      color: var(--muted);
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+    }
+
+    .bio {
+      font-size: 1.05rem;
+      max-width: 44rem;
+      color: var(--text);
+      opacity: 0.92;
+      margin-bottom: 1.75rem;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+
+    .btn-primary {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    section {
+      margin-bottom: 3rem;
+    }
+
+    h2 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 1.1rem;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .pillar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+
+    .pillar h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .pillar p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      background: var(--surface-hover);
+      transform: translateY(-2px);
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .card .arrow {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+      line-height: 1.55;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+  </style>
 </head>
 <body>
-<h1>Dofeyna</h1>
-<p>This site hosts information about <strong>Hermes Agent</strong>, a private personal assistant application.</p>
-<p>The application is used by its owner only, to help with their own Google account (email, calendar, tasks and files). It is not offered to the public and has no other users.</p>
-<p><a href="privacy.html">Privacy Policy</a></p>
+  <main class="container">
+    <header>
+      <div class="eyebrow"><span class="dot"></span> Istanbul, Türkiye</div>
+      <h1>Tufan Türkaslan</h1>
+      <p class="subtitle">Head of Technology and Engineering at BosphorusISS</p>
+      <p class="bio">
+        Bridging technology, delivery, and people. I lead 20+ engineers across Embedded, Backend, and Mobile to turn complex ideas into production systems—while staying hands-on building AI developer tooling and connected hardware.
+      </p>
+      <div class="links">
+        <a class="btn btn-primary" href="https://github.com/Dofeyna">GitHub (@Dofeyna)</a>
+        <a class="btn" href="https://x.com/dofeyna">X / Twitter (@dofeyna)</a>
+      </div>
+    </header>
+
+    <section aria-labelledby="focus-heading">
+      <h2 id="focus-heading">Focus Areas</h2>
+      <div class="pillars">
+        <div class="pillar">
+          <h3>Engineering Leadership</h3>
+          <p>Scaling multi-disciplinary teams across Embedded, Backend, and Mobile—aligning architecture, execution, and people growth.</p>
+        </div>
+        <div class="pillar">
+          <h3>Embedded &amp; Hardware</h3>
+          <p>Production firmware, ESP32 devices, e-paper &amp; handheld interfaces, serial/mDNS/HTTPS protocols, and edge-to-desktop bridges.</p>
+        </div>
+        <div class="pillar">
+          <h3>AI Developer Tooling</h3>
+          <p>Zero-token quota telemetry, parallel agent monitoring, remote tmux observability, and pragmatic human-in-the-loop workflows.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Featured Open-Source Projects</h2>
+      <div class="projects">
+        <a class="card" href="https://github.com/Dofeyna/ai-usage-monitor">
+          <div>
+            <div class="card-head">
+              <h3>AI Usage Monitor</h3>
+              <span class="arrow">↗</span>
+            </div>
+            <p>Herdr desktop mod &amp; standalone Node CLI tracking quotas, context fill, prompt-cache savings, and outage alerts across 16 AI coding providers with zero token burn.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">JavaScript</span>
+            <span class="tag">Node CLI</span>
+            <span class="tag">Herdr Mod</span>
+          </div>
+        </a>
+
+        <a class="card" href="https://github.com/Dofeyna/herdr-remote">
+          <div>
+            <div class="card-head">
+              <h3>Herdr Remote</h3>
+              <span class="arrow">↗</span>
+            </div>
+            <p>Pocket hardware controller on an M5Stack Cardputer ADV to watch, read, and reply to AI agents over Wi-Fi, mDNS, and Let's Encrypt-verified Tailscale Funnel.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">ESP32 C++</span>
+            <span class="tag">Python</span>
+            <span class="tag">Hardware</span>
+          </div>
+        </a>
+
+        <a class="card" href="https://github.com/Dofeyna/agent-epaper">
+          <div>
+            <div class="card-head">
+              <h3>Agent E-Paper</h3>
+              <span class="arrow">↗</span>
+            </div>
+            <p>Quiet 200×200 Waveshare ESP32-S3 e-paper desk display for live Codex, Claude Code, Grok, and Antigravity subscription quotas over USB serial.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">ESP32-S3</span>
+            <span class="tag">GxEPD2</span>
+            <span class="tag">Python</span>
+          </div>
+        </a>
+
+        <a class="card" href="https://github.com/Dofeyna/hermes-tmux-watch">
+          <div>
+            <div class="card-head">
+              <h3>Tmux Watch</h3>
+              <span class="arrow">↗</span>
+            </div>
+            <p>Hermes Desktop plugin for live multi-host tmux session monitoring over SSH with server-side ANSI sanitization and stall detection. Listed in NousResearch's plugin catalog.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">SSH / tmux</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Tufan Türkaslan</span>
+      <span><a href="privacy.html">Hermes Agent Privacy Policy</a></span>
+    </footer>
+  </main>
 </body>
 </html>
